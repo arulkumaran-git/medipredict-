@@ -8,13 +8,34 @@
 
 <header>
     <h1>MEDIPREDICT AI</h1>
-    <p>AI-Powered Healthcare Prediction Platform</p>
+    <p>Healthcare Risk Prediction Platform</p>
 </header>
 
 <div class="container">
-    <h2>Welcome to MediPredict AI</h2>
-    <p>Intelligent healthcare risk prediction and analytics.</p>
-    <button>Start Prediction</button>
+    <h2>Diabetes Risk Prediction</h2>
+    <p>Enter the dataset features below.</p>
+
+    <form action="/predict" method="POST">
+
+        <input name="Pregnancies" type="number" placeholder="Pregnancies" required>
+        <input name="Glucose" type="number" placeholder="Glucose" required>
+        <input name="BloodPressure" type="number" placeholder="Blood Pressure" required>
+        <input name="SkinThickness" type="number" placeholder="Skin Thickness" required>
+        <input name="Insulin" type="number" placeholder="Insulin" required>
+        <input name="BMI" type="number" step="any" placeholder="BMI" required>
+        <input name="DiabetesPedigreeFunction" type="number" step="any" placeholder="Diabetes Pedigree Function" required>
+        <input name="Age" type="number" placeholder="Age" required>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if result %}
+        <h2>{{ result }}</h2>
+        <p>Model probability: {{ probability }}%</p>
+    {% endif %}
+
+    <p>Educational prototype only. Not a medical diagnosis.</p>
 </div>
 
 </body>
